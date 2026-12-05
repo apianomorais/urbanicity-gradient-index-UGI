@@ -23,7 +23,14 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # enablement: true faz a própria action habilitar o Pages em modo
+      # "GitHub Actions" se ele não estiver. Sem isso, o passo falha com
+      # "Get Pages site failed ... Not Found" quando o Pages está
+      # desligado ou configurado para publicar um branch, e foi o que
+      # derrubou este workflow em 10/11/2026.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
